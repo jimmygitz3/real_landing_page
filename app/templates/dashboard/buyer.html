@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Buyer dashboard</h2>
+<h3>Recent orders</h3>
+<ul class="list">
+	{% for order in orders %}
+		<li>
+			<span>#{{ order.id }}</span>
+			<span>{{ order.status|capitalize }}</span>
+			<span>${{ (order.total_cents/100)|round(2) }}</span>
+		</li>
+	{% else %}
+		<li>No orders yet. <a href="/listings/browse">Browse listings</a></li>
+	{% endfor %}
+</ul>
+{% endblock %}

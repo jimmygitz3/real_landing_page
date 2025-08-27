@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create your account</h2>
+<form method="post" class="form">
+	{{ form.hidden_tag() }}
+	<label>Email {{ form.email(class_='input') }}</label>
+	<label>Name {{ form.name(class_='input') }}</label>
+	<label>Location {{ form.location(class_='input') }}</label>
+	<label>Role {{ form.role(class_='input') }}</label>
+	<label>Password {{ form.password(class_='input') }}</label>
+	<button type="submit" class="btn">Sign up</button>
+</form>
+<p>Already have an account? <a href="/auth/login">Login</a></p>
+{% endblock %}

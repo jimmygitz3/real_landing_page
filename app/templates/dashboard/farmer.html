@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Farmer dashboard</h2>
+<div class="cards">
+	<div class="stat">
+		<h3>Earnings</h3>
+		<p>${{ (sales_cents/100)|round(2) }} total</p>
+	</div>
+</div>
+<h3>Your listings</h3>
+<div class="grid">
+	{% for l in listings %}
+		<a class="card" href="/listings/{{ l.id }}">
+			<img src="{{ l.image_url or '/static/placeholder.jpg' }}" alt="{{ l.title }}" />
+			<h3>{{ l.title }}</h3>
+			<p>{{ (l.price_cents/100)|round(2) }} USD/{{ l.unit }}</p>
+		</a>
+	{% else %}
+		<p>No listings yet. <a href="/listings/new">Create one</a>.</p>
+	{% endfor %}
+</div>
+{% endblock %}

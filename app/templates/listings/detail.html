@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="detail">
+	<img class="hero" src="{{ listing.image_url or '/static/placeholder.jpg' }}" alt="{{ listing.title }}" />
+	<div class="info">
+		<h2>{{ listing.title }}</h2>
+		<p class="muted">{{ listing.category|capitalize }} • {{ listing.location }}</p>
+		<p>{{ listing.description }}</p>
+		<p class="price">{{ (listing.price_cents/100)|round(2) }} USD/{{ listing.unit }}</p>
+		{% if current_user.is_authenticated %}
+			<form method="post" action="/payments/create-checkout-session">
+				<input type="hidden" name="listing_id" value="{{ listing.id }}" />
+				<input type="number" name="quantity" min="1" max="{{ listing.quantity }}" value="1" />
+				<button class="btn" type="submit">Buy now</button>
+			</form>
+		{% else %}
+			<a class="btn" href="/auth/login">Login to buy</a>
+		{% endif %}
+
+		{% if current_user.is_authenticated and (current_user.id == listing.farmer_id or current_user.is_admin()) %}
+			<a class="btn secondary" href="/listings/{{ listing.id }}/edit">Edit</a>
+			<form style="display:inline" method="post" action="/listings/{{ listing.id }}/delete">
+				<button class="btn danger" type="submit">Deactivate</button>
+			</form>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}
