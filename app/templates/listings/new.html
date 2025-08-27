@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>New listing</h2>
+<form method="post" class="form">
+	{{ form.hidden_tag() }}
+	<label>Title {{ form.title(class_='input') }}</label>
+	<label>Description {{ form.description(class_='input') }}</label>
+	<label>Category {{ form.category(class_='input') }}</label>
+	<label>Price (cents) {{ form.price_cents(class_='input') }}</label>
+	<label>Quantity {{ form.quantity(class_='input') }}</label>
+	<label>Unit {{ form.unit(class_='input') }}</label>
+	<label>Image URL {{ form.image_url(class_='input') }}</label>
+	<label>Location {{ form.location(class_='input') }}</label>
+	<button class="btn" type="submit">Create</button>
+</form>
+{% endblock %}

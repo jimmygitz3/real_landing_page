@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Browse listings</h2>
+<form class="filters" method="get">
+	<input type="text" name="location" placeholder="Location" value="{{ request.args.get('location','') }}" />
+	<select name="category">
+		<option value="">All categories</option>
+		{% for key,label in [('fruits','Fruits'),('vegetables','Vegetables'),('grains','Grains'),('dairy','Dairy'),('poultry','Poultry'),('livestock','Livestock')] %}
+			<option value="{{ key }}" {% if request.args.get('category') == key %}selected{% endif %}>{{ label }}</option>
+		{% endfor %}
+	</select>
+	<button class="btn" type="submit">Filter</button>
+	{% if current_user.is_authenticated and (current_user.is_farmer() or current_user.is_admin()) %}
+		<a class="btn secondary" href="/listings/new">New listing</a>
+	{% endif %}
+</form>
+
+{% if recommended %}
+	<h3>Recommended for you</h3>
+	<div class="grid">
+		{% for listing in recommended %}
+			<a class="card" href="/listings/{{ listing.id }}">
+				<img src="{{ listing.image_url or '/static/placeholder.jpg' }}" alt="{{ listing.title }}" />
+				<h3>{{ listing.title }}</h3>
+				<p>{{ (listing.price_cents/100)|round(2) }} USD/{{ listing.unit }}</p>
+			</a>
+		{% endfor %}
+	</div>
+{% endif %}
+
+<div class="grid">
+	{% for listing in listings %}
+		<a class="card" href="/listings/{{ listing.id }}">
+			<img src="{{ listing.image_url or '/static/placeholder.jpg' }}" alt="{{ listing.title }}" />
+			<h3>{{ listing.title }}</h3>
+			<p>{{ listing.category|capitalize }} • {{ (listing.price_cents/100)|round(2) }} USD/{{ listing.unit }}</p>
+			<p class="muted">{{ listing.location }}</p>
+		</a>
+	{% else %}
+		<p>No listings match your filters.</p>
+	{% endfor %}
+</div>
+{% endblock %}
